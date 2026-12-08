@@ -24,6 +24,30 @@
           "value": "定义刻面的贝尔不等式给出局域关联多面体的最高维真支撑面。这个统一结论说明，对每个结果数 $K\\ge 2$，同一组四项模余数期望都定义这样的面。"
         }
       },
+      "review": {
+        "boundary_cases": "K=2 is the binary-output Mermin–Bell case. The original paper’s 2≤K≤8 check is evidence within the quantified range.",
+        "correspondence": {
+          "conclusion": "Equation (1) is valid with lower bound K−1 and its equality set has affine codimension one in the local polytope.",
+          "correspondence": "Both language versions and the exact target preserve the setting and outcome domains, the four weights and the ambient local polytope. The span direction gives the affine dimension of each set.",
+          "definitions": "The paper’s two-setting, three-party local correlations are the convex hull of complete deterministic tables. Each bracket is the expected least nonnegative residue in its conditional distribution.",
+          "hypotheses": "Integer K≥2, two settings per party and K outcomes per setting. Each behaviour is a convex combination of deterministic assignments.",
+          "reviewer": "site-review-SFw5vEosl0RBnurPejBDHiMaG_EFPHHGh11e-vGoexA",
+          "scope": "Section II covers the cyclically symmetric tripartite family (1) for all K≥2. Section III’s quantum optimization, Section IV’s fully symmetric family (18), and Appendix B’s Śliwa inequality (B1) are distinct research questions.",
+          "source_statement": "arXiv:1204.3829v2, Section II, PDF p. 2, final paragraph states “We conjecture that inequality (1) is indeed facet-defining for all K ≥ 2.” Equations (1) and (2) are on PDF p. 1."
+        },
+        "dependencies": "The frozen target imports Mathlib. The fixed TrureTuring proof independently compiles from FacetRigidityBridge, CglmpFacetRigidity, and MerminCglmpFacet with the pinned Lean toolchain and Mathlib.",
+        "domains": "Natural K≥2, two settings per party, Fin K outcomes, integer residues and real probability tables.",
+        "evidence": {
+          "audit_sha256": "0484bedd61fa35b2212bd57809dbda339411f41c94955cd7b009693f447de636",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c09998e3662fe18dd54089e5e49a427632e89e6cff0e355ef230b46bf145e62a"
+        },
+        "nonvacuity": "The all-zero assignment attains K−1. The assignment with only C₁=1 gives 2K−1 and shows that the supporting face is proper.",
+        "preparer": "site-publication-0ee6e058067563d6100f7e02b6fa24a792c78278",
+        "reviewer": "site-review-SFw5vEosl0RBnurPejBDHiMaG_EFPHHGh11e-vGoexA",
+        "source_sha256": "35e02f5c65433e377f8f81424bae0f37ba60ac0f4a78bc44159cf134eb69c43c",
+        "target_digest": "494bab712d650205df54110baa3414b3812ace384662f0dec1ffb17cc7562a20"
+      },
       "source": {
         "authors": [
           "Basile Grandjean",
@@ -38,7 +62,7 @@
         "revision": "0ee6e058067563d6100f7e02b6fa24a792c78278",
         "sha256": "35e02f5c65433e377f8f81424bae0f37ba60ac0f4a78bc44159cf134eb69c43c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "494bab712d650205df54110baa3414b3812ace384662f0dec1ffb17cc7562a20"
     }
   }
