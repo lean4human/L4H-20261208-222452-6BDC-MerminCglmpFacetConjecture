@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K\\ge 2$ be an integer. Alice, Bob, and Charlie each have two measurement settings, numbered $1,2$, and each setting has outcomes in $\\{0,\\ldots,K-1\\}$.",
+      "id": "settings-and-outcomes",
+      "lean_fragment": "abbrev MerminCglmpBehaviour (K : ℕ) :=\n  (Fin 2 × Fin 2 × Fin 2) × (Fin K × Fin K × Fin K) → ℝ\n\n/-- One predetermined outcome for each of the two settings at each party. -/\nabbrev MerminCglmpStrategy (K : ℕ) :=\n  (Fin 2 → Fin K) × (Fin 2 → Fin K) × (Fin 2 → Fin K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic strategy $s$ assigns outcomes $A_1,A_2,B_1,B_2,C_1,C_2$ to these settings. Its joint conditional probability table is\n$$\np_s(a,b,c\\mid x,y,z)=\\mathbf 1_{\\{A_x=a,\\ B_y=b,\\ C_z=c\\}}.\n$$\nLet $\\mathcal L_K$ be the convex hull of all these tables in $\\mathbb R^{8K^3}$.",
+      "id": "full-local-polytope",
+      "lean_fragment": "def merminCglmpVertex (K : ℕ) (s : MerminCglmpStrategy K) : MerminCglmpBehaviour K :=\n  fun q =>\n    if s.1 q.1.1 = q.2.1 ∧ s.2.1 q.1.2.1 = q.2.2.1 ∧\n      s.2.2 q.1.2.2 = q.2.2.2 then 1 else 0\n\n/-- The local polytope in the full space of conditional probability tables. -/\nnoncomputable def merminCglmpLocalPolytope (K : ℕ) : Set (MerminCglmpBehaviour K) :=\n  convexHull ℝ (Set.range (merminCglmpVertex K))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[X]_K$ for the least nonnegative residue modulo $K$. For an expression $X$ involving outcomes from one setting at each party, take the probability with respect to the corresponding joint distribution of $p$ and set\n$$\n\\langle[X]_K\\rangle_p=\\sum_{j=0}^{K-1}j\\,P_p(X\\equiv j\\pmod K).\n$$\nThe Bell functional in equation (1) is\n$$\n\\begin{aligned}\nS^{(K)}(p)={}&\\langle[A_2-B_1+C_1]_K\\rangle_p\n+\\langle[A_1+B_2-C_1]_K\\rangle_p\\\\\n&+\\langle[-A_1+B_1+C_2]_K\\rangle_p\n+\\langle[-A_2-B_2-C_2-1]_K\\rangle_p.\n\\end{aligned}\n$$",
+      "id": "modular-bell-functional",
+      "lean_fragment": "def merminCglmpResidue (K : ℕ) (t : ℤ) : ℝ :=\n  ((t % (K : ℤ) : ℤ) : ℝ)\n\n/-- Equation (1), with each bracket expectation evaluated using equation (2). -/\nnoncomputable def merminCglmpValue (K : ℕ) (p : MerminCglmpBehaviour K) : ℝ :=\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K ((a : ℤ) - b + c) * p ((1, 0, 0), (a, b, c))) +\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K ((a : ℤ) + b - c) * p ((0, 1, 0), (a, b, c))) +\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K (-(a : ℤ) + b + c) * p ((0, 0, 1), (a, b, c))) +\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K (-(a : ℤ) - b - c - 1) * p ((1, 1, 1), (a, b, c)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $K$, does the inequality $S^{(K)}(p)\\ge K-1$ define a facet of $\\mathcal L_K$? Equivalently, require the inequality for all $p\\in\\mathcal L_K$ and require the equality face to have affine codimension one, so that\n$$\n\\dim\\operatorname{aff}\\{p\\in\\mathcal L_K:S^{(K)}(p)=K-1\\}+1=\\dim\\operatorname{aff}(\\mathcal L_K).\n$$",
+      "id": "uniform-validity-and-facet",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ K : ℕ, 2 ≤ K →\n    (∀ p ∈ merminCglmpLocalPolytope K, (K : ℝ) - 1 ≤ merminCglmpValue K p) ∧\n    Module.finrank ℝ (vectorSpan ℝ\n        {p ∈ merminCglmpLocalPolytope K | merminCglmpValue K p = (K : ℝ) - 1}) + 1 =\n      Module.finrank ℝ (vectorSpan ℝ (merminCglmpLocalPolytope K))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ee6e058067563d6100f7e02b6fa24a792c78278",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition asks whether the four modular expectations in equation (1) cut out such a face in the full three-party local polytope for every outcome count K≥2.",
+      "credit": "Basile Grandjean, Yeong-Cherng Liang, Jean-Daniel Bancal, Nicolas Brunner, and Nicolas Gisin prove the local bound and conjecture the uniform facet property in their 2012 paper. The fixed TrureTuring declaration supplies the complete formal proof.",
+      "motivation": "A facet-defining Bell inequality cuts out a maximal-dimensional proper supporting face of the polytope of local correlations.",
+      "statement": "Let $K\\ge 2$ be an integer. Alice, Bob, and Charlie each have two measurement settings, numbered $1,2$, and each setting has outcomes in $\\{0,\\ldots,K-1\\}$.\n\nA deterministic strategy $s$ assigns outcomes $A_1,A_2,B_1,B_2,C_1,C_2$ to these settings. Its joint conditional probability table is\n$$\np_s(a,b,c\\mid x,y,z)=\\mathbf 1_{\\{A_x=a,\\ B_y=b,\\ C_z=c\\}}.\n$$\nLet $\\mathcal L_K$ be the convex hull of all these tables in $\\mathbb R^{8K^3}$.\n\nWrite $[X]_K$ for the least nonnegative residue modulo $K$. For an expression $X$ involving outcomes from one setting at each party, take the probability with respect to the corresponding joint distribution of $p$ and set\n$$\n\\langle[X]_K\\rangle_p=\\sum_{j=0}^{K-1}j\\,P_p(X\\equiv j\\pmod K).\n$$\nThe Bell functional in equation (1) is\n$$\n\\begin{aligned}\nS^{(K)}(p)={}&\\langle[A_2-B_1+C_1]_K\\rangle_p\n+\\langle[A_1+B_2-C_1]_K\\rangle_p\\\\\n&+\\langle[-A_1+B_1+C_2]_K\\rangle_p\n+\\langle[-A_2-B_2-C_2-1]_K\\rangle_p.\n\\end{aligned}\n$$\n\nFor every such $K$, does the inequality $S^{(K)}(p)\\ge K-1$ define a facet of $\\mathcal L_K$? Equivalently, require the inequality for all $p\\in\\mathcal L_K$ and require the equality face to have affine codimension one, so that\n$$\n\\dim\\operatorname{aff}\\{p\\in\\mathcal L_K:S^{(K)}(p)=K-1\\}+1=\\dim\\operatorname{aff}(\\mathcal L_K).\n$$",
+      "title": "Grandjean et al.’s facet conjecture for the tripartite Mermin–CGLMP Bell inequality"
+    },
+    "zh": {
+      "contribution": "冻结命题询问对每个结果数 K≥2，原文式 (1) 的四项模余数期望是否在完整三方局域多面体上切出这样的面。",
+      "credit": "Basile Grandjean、Yeong-Cherng Liang、Jean-Daniel Bancal、Nicolas Brunner 与 Nicolas Gisin 于 2012 年证明局域界并提出一般刻面猜想。固定版本的 TrureTuring 声明给出了完整形式化证明。",
+      "motivation": "定义刻面的贝尔不等式在局域关联多面体中给出最高维的真支撑面。",
+      "statement": "设 $K\\ge 2$ 为整数。Alice、Bob 和 Charlie 各有两个测量设置，编号为 $1,2$，每个设置的结果均取自 $\\{0,\\ldots,K-1\\}$。\n\n一个确定性策略 $s$ 为这些设置预先指定结果 $A_1,A_2,B_1,B_2,C_1,C_2$。它的联合条件概率表为\n$$\np_s(a,b,c\\mid x,y,z)=\\mathbf 1_{\\{A_x=a,\\ B_y=b,\\ C_z=c\\}}.\n$$\n令 $\\mathcal L_K$ 为所有这些概率表在 $\\mathbb R^{8K^3}$ 中的凸包。\n\n记 $[X]_K$ 为 $X$ 模 $K$ 的最小非负余数。若表达式 $X$ 在每方各取一个设置的结果，则按 $p$ 在相应设置三元组下的联合分布计算概率，并定义\n$$\n\\langle[X]_K\\rangle_p=\\sum_{j=0}^{K-1}j\\,P_p(X\\equiv j\\pmod K).\n$$\n式 (1) 的贝尔泛函为\n$$\n\\begin{aligned}\nS^{(K)}(p)={}&\\langle[A_2-B_1+C_1]_K\\rangle_p\n+\\langle[A_1+B_2-C_1]_K\\rangle_p\\\\\n&+\\langle[-A_1+B_1+C_2]_K\\rangle_p\n+\\langle[-A_2-B_2-C_2-1]_K\\rangle_p.\n\\end{aligned}\n$$\n\n对每个这样的 $K$，不等式 $S^{(K)}(p)\\ge K-1$ 是否定义 $\\mathcal L_K$ 的一个刻面？等价地，要求该不等式对所有 $p\\in\\mathcal L_K$ 成立，且取等号的面在仿射意义下的余维为一，即\n$$\n\\dim\\operatorname{aff}\\{p\\in\\mathcal L_K:S^{(K)}(p)=K-1\\}+1=\\dim\\operatorname{aff}(\\mathcal L_K).\n$$",
+      "title": "Grandjean 等人的三方 Mermin–CGLMP 贝尔不等式刻面猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-222452-6BDC-MerminCglmpFacetConjecture",
+  "review_scope": {
+    "boundary_cases": "K=2 is the binary-output Mermin–Bell case. The original paper’s 2≤K≤8 check is evidence within the quantified range.",
+    "correspondence": {
+      "conclusion": "Equation (1) is valid with lower bound K−1 and its equality set has affine codimension one in the local polytope.",
+      "correspondence": "Both language versions and the exact target preserve the setting and outcome domains, the four weights and the ambient local polytope. The span direction gives the affine dimension of each set.",
+      "definitions": "The paper’s two-setting, three-party local correlations are the convex hull of complete deterministic tables. Each bracket is the expected least nonnegative residue in its conditional distribution.",
+      "hypotheses": "Integer K≥2, two settings per party and K outcomes per setting. Each behaviour is a convex combination of deterministic assignments.",
+      "reviewer": "site-review-SFw5vEosl0RBnurPejBDHiMaG_EFPHHGh11e-vGoexA",
+      "scope": "Section II covers the cyclically symmetric tripartite family (1) for all K≥2. Section III’s quantum optimization, Section IV’s fully symmetric family (18), and Appendix B’s Śliwa inequality (B1) are distinct research questions.",
+      "source_statement": "arXiv:1204.3829v2, Section II, PDF p. 2, final paragraph states “We conjecture that inequality (1) is indeed facet-defining for all K ≥ 2.” Equations (1) and (2) are on PDF p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib. The fixed TrureTuring proof independently compiles from FacetRigidityBridge, CglmpFacetRigidity, and MerminCglmpFacet with the pinned Lean toolchain and Mathlib.",
+    "domains": "Natural K≥2, two settings per party, Fin K outcomes, integer residues and real probability tables.",
+    "nonvacuity": "The all-zero assignment attains K−1. The assignment with only C₁=1 gives 2K−1 and shows that the supporting face is proper.",
+    "preparer": "site-publication-0ee6e058067563d6100f7e02b6fa24a792c78278",
+    "reviewer": "site-review-SFw5vEosl0RBnurPejBDHiMaG_EFPHHGh11e-vGoexA",
+    "source_sha256": "35e02f5c65433e377f8f81424bae0f37ba60ac0f4a78bc44159cf134eb69c43c",
+    "target_digest": "494bab712d650205df54110baa3414b3812ace384662f0dec1ffb17cc7562a20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Basile Grandjean",
+      "Yeong-Cherng Liang",
+      "Jean-Daniel Bancal",
+      "Nicolas Brunner",
+      "Nicolas Gisin"
+    ],
+    "locator": "Section II, final paragraph, PDF p. 2. “We conjecture that inequality (1) is indeed facet-defining for all K ≥ 2.”",
+    "path": "README.md",
+    "prior_credit": "Grandjean, Liang, Bancal, Brunner, and Gisin prove the local bound for every integer K ≥ 2 and report having verified the facet property for 2 ≤ K ≤ 8. TrureTuring proves the full conjecture at commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e in D5.S3.QuantumBounds.MerminCglmpFacet.result. Its argument uses bipartite CGLMP rigidity in fixed-Charlie slices and then proves global rigidity to obtain the facet dimension.",
+    "revision": "0ee6e058067563d6100f7e02b6fa24a792c78278",
+    "sha256": "35e02f5c65433e377f8f81424bae0f37ba60ac0f4a78bc44159cf134eb69c43c"
+  },
+  "source_digest": "35e02f5c65433e377f8f81424bae0f37ba60ac0f4a78bc44159cf134eb69c43c",
+  "sources": {
+    "README.md": {
+      "sha256": "35e02f5c65433e377f8f81424bae0f37ba60ac0f4a78bc44159cf134eb69c43c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Combination\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.LinearAlgebra.Dual.Lemmas\n\nopen scoped BigOperators\n\n/-- All conditional probabilities, indexed by settings and then outcomes.\nLean settings 0 and 1 are settings 1 and 2 in the paper. -/\nabbrev MerminCglmpBehaviour (K : ℕ) :=\n  (Fin 2 × Fin 2 × Fin 2) × (Fin K × Fin K × Fin K) → ℝ\n\n/-- One predetermined outcome for each of the two settings at each party. -/\nabbrev MerminCglmpStrategy (K : ℕ) :=\n  (Fin 2 → Fin K) × (Fin 2 → Fin K) × (Fin 2 → Fin K)\n\n/-- The full conditional probability table of a deterministic local strategy. -/\ndef merminCglmpVertex (K : ℕ) (s : MerminCglmpStrategy K) : MerminCglmpBehaviour K :=\n  fun q =>\n    if s.1 q.1.1 = q.2.1 ∧ s.2.1 q.1.2.1 = q.2.2.1 ∧\n      s.2.2 q.1.2.2 = q.2.2.2 then 1 else 0\n\n/-- The local polytope in the full space of conditional probability tables. -/\nnoncomputable def merminCglmpLocalPolytope (K : ℕ) : Set (MerminCglmpBehaviour K) :=\n  convexHull ℝ (Set.range (merminCglmpVertex K))\n\n/-- The least nonnegative residue for positive K, viewed as a real weight. -/\ndef merminCglmpResidue (K : ℕ) (t : ℤ) : ℝ :=\n  ((t % (K : ℤ) : ℤ) : ℝ)\n\n/-- Equation (1), with each bracket expectation evaluated using equation (2). -/\nnoncomputable def merminCglmpValue (K : ℕ) (p : MerminCglmpBehaviour K) : ℝ :=\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K ((a : ℤ) - b + c) * p ((1, 0, 0), (a, b, c))) +\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K ((a : ℤ) + b - c) * p ((0, 1, 0), (a, b, c))) +\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K (-(a : ℤ) + b + c) * p ((0, 0, 1), (a, b, c))) +\n  (∑ a : Fin K, ∑ b : Fin K, ∑ c : Fin K,\n    merminCglmpResidue K (-(a : ℤ) - b - c - 1) * p ((1, 1, 1), (a, b, c)))\n\n/-- Validity together with affine codimension one of the equality face. -/\ndef wishpool_target_prop : Prop :=\n  ∀ K : ℕ, 2 ≤ K →\n    (∀ p ∈ merminCglmpLocalPolytope K, (K : ℝ) - 1 ≤ merminCglmpValue K p) ∧\n    Module.finrank ℝ (vectorSpan ℝ\n        {p ∈ merminCglmpLocalPolytope K | merminCglmpValue K p = (K : ℝ) - 1}) + 1 =\n      Module.finrank ℝ (vectorSpan ℝ (merminCglmpLocalPolytope K))\n",
+    "state": "preparing",
+    "target_digest": "494bab712d650205df54110baa3414b3812ace384662f0dec1ffb17cc7562a20"
+  },
+  "target_id": "proposition"
+}
