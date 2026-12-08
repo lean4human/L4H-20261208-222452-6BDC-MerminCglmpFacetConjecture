@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-222452-6BDC-MerminCglmpFacetConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K\\ge 2$ be an integer. Alice, Bob, and Charlie each have two measurement settings, numbered $1,2$, and each setting has outcomes in $\\{0,\\ldots,K-1\\}$.\n\nA deterministic strategy $s$ assigns outcomes $A_1,A_2,B_1,B_2,C_1,C_2$ to these settings. Its joint conditional probability table is\n$$\np_s(a,b,c\\mid x,y,z)=\\mathbf 1_{\\{A_x=a,\\ B_y=b,\\ C_z=c\\}}.\n$$\nLet $\\mathcal L_K$ be the convex hull of all these tables in $\\mathbb R^{8K^3}$.\n\nWrite $[X]_K$ for the least nonnegative residue modulo $K$. For an expression $X$ involving outcomes from one setting at each party, take the probability with respect to the corresponding joint distribution of $p$ and set\n$$\n\\langle[X]_K\\rangle_p=\\sum_{j=0}^{K-1}j\\,P_p(X\\equiv j\\pmod K).\n$$\nThe Bell functional in equation (1) is\n$$\n\\begin{aligned}\nS^{(K)}(p)={}&\\langle[A_2-B_1+C_1]_K\\rangle_p\n+\\langle[A_1+B_2-C_1]_K\\rangle_p\\\\\n&+\\langle[-A_1+B_1+C_2]_K\\rangle_p\n+\\langle[-A_2-B_2-C_2-1]_K\\rangle_p.\n\\end{aligned}\n$$\n\nFor every such $K$, does the inequality $S^{(K)}(p)\\ge K-1$ define a facet of $\\mathcal L_K$? Equivalently, require the inequality for all $p\\in\\mathcal L_K$ and require the equality face to have affine codimension one, so that\n$$\n\\dim\\operatorname{aff}\\{p\\in\\mathcal L_K:S^{(K)}(p)=K-1\\}+1=\\dim\\operatorname{aff}(\\mathcal L_K).\n$$",
+          "title": "Grandjean et al.’s facet conjecture for the tripartite Mermin–CGLMP Bell inequality",
+          "value": "Facet-defining Bell inequalities give maximal-dimensional supporting faces of the local correlation polytope. A uniform result establishes that the same four modular expectation terms define such a face for every outcome count $K\\ge 2$."
+        },
+        "zh": {
+          "statement": "设 $K\\ge 2$ 为整数。Alice、Bob 和 Charlie 各有两个测量设置，编号为 $1,2$，每个设置的结果均取自 $\\{0,\\ldots,K-1\\}$。\n\n一个确定性策略 $s$ 为这些设置预先指定结果 $A_1,A_2,B_1,B_2,C_1,C_2$。它的联合条件概率表为\n$$\np_s(a,b,c\\mid x,y,z)=\\mathbf 1_{\\{A_x=a,\\ B_y=b,\\ C_z=c\\}}.\n$$\n令 $\\mathcal L_K$ 为所有这些概率表在 $\\mathbb R^{8K^3}$ 中的凸包。\n\n记 $[X]_K$ 为 $X$ 模 $K$ 的最小非负余数。若表达式 $X$ 在每方各取一个设置的结果，则按 $p$ 在相应设置三元组下的联合分布计算概率，并定义\n$$\n\\langle[X]_K\\rangle_p=\\sum_{j=0}^{K-1}j\\,P_p(X\\equiv j\\pmod K).\n$$\n式 (1) 的贝尔泛函为\n$$\n\\begin{aligned}\nS^{(K)}(p)={}&\\langle[A_2-B_1+C_1]_K\\rangle_p\n+\\langle[A_1+B_2-C_1]_K\\rangle_p\\\\\n&+\\langle[-A_1+B_1+C_2]_K\\rangle_p\n+\\langle[-A_2-B_2-C_2-1]_K\\rangle_p.\n\\end{aligned}\n$$\n\n对每个这样的 $K$，不等式 $S^{(K)}(p)\\ge K-1$ 是否定义 $\\mathcal L_K$ 的一个刻面？等价地，要求该不等式对所有 $p\\in\\mathcal L_K$ 成立，且取等号的面在仿射意义下的余维为一，即\n$$\n\\dim\\operatorname{aff}\\{p\\in\\mathcal L_K:S^{(K)}(p)=K-1\\}+1=\\dim\\operatorname{aff}(\\mathcal L_K).\n$$",
+          "title": "Grandjean 等人的三方 Mermin–CGLMP 贝尔不等式刻面猜想",
+          "value": "定义刻面的贝尔不等式给出局域关联多面体的最高维真支撑面。这个统一结论说明，对每个结果数 $K\\ge 2$，同一组四项模余数期望都定义这样的面。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Basile Grandjean",
+          "Yeong-Cherng Liang",
+          "Jean-Daniel Bancal",
+          "Nicolas Brunner",
+          "Nicolas Gisin"
+        ],
+        "locator": "Section II, final paragraph, PDF p. 2. “We conjecture that inequality (1) is indeed facet-defining for all K ≥ 2.”",
+        "path": "README.md",
+        "prior_credit": "Grandjean, Liang, Bancal, Brunner, and Gisin prove the local bound for every integer K ≥ 2 and report having verified the facet property for 2 ≤ K ≤ 8. TrureTuring proves the full conjecture at commit e1232e1d7d19b06c360ba2a2ced25cdf56be908e in D5.S3.QuantumBounds.MerminCglmpFacet.result. Its argument uses bipartite CGLMP rigidity in fixed-Charlie slices and then proves global rigidity to obtain the facet dimension.",
+        "revision": "0ee6e058067563d6100f7e02b6fa24a792c78278",
+        "sha256": "35e02f5c65433e377f8f81424bae0f37ba60ac0f4a78bc44159cf134eb69c43c"
+      },
+      "state": "preparing",
+      "target_digest": "494bab712d650205df54110baa3414b3812ace384662f0dec1ffb17cc7562a20"
+    }
+  }
 }
